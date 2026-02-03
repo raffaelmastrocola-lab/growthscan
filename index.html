@@ -4,50 +4,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ivoire GrowthScan - Diagnóstico de Maturidade Digital</title>
+  <title>GrowthScan by Ivoire</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-    body { font-family: 'Inter', sans-serif; }
-    .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); }
-    .glass { background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(10px); }
+    body { font-family: 'Space Grotesk', sans-serif; background: #2D2D2D; }
+    .ivoire-yellow { color: #E6FF00; }
+    .bg-ivoire-yellow { background-color: #E6FF00; }
+    .border-ivoire-yellow { border-color: #E6FF00; }
+    .ivoire-logo { font-style: italic; font-weight: 700; }
   </style>
 </head>
-<body class="gradient-bg min-h-screen">
+<body class="min-h-screen text-white">
   <div id="root"></div>
   <script type="text/babel">
     const { useState } = React;
+    
     const dimensionsData = {
-      'CONTEÚDO': { color: '#3B82F6', subdimensions: [
-        { id: 'seo', name: 'SEO & E-E-A-T', description: 'Saúde técnica e autoridade' },
-        { id: 'geo', name: 'GEO', description: 'Preparação para IA generativa' },
-        { id: 'estrategia', name: 'Estratégia', description: 'Pilares e funil' },
-        { id: 'performance', name: 'Performance', description: 'Core Web Vitals' }
+      'CONTEÚDO': { color: '#E6FF00', subdimensions: [
+        { id: 'seo', name: 'SEO & E-E-A-T', description: 'Saúde técnica, autoridade de domínio e confiança' },
+        { id: 'geo', name: 'GEO (Gen Engine Opt)', description: 'Preparação para busca via IA generativa' },
+        { id: 'estrategia', name: 'Estratégia de Conteúdo', description: 'Pilares de conteúdo e cobertura do funil' },
+        { id: 'performance', name: 'Performance Web', description: 'Core Web Vitals (LCP, INP, CLS)' },
+        { id: 'video', name: 'Video Strategy', description: 'Retenção e cadência em YouTube/Reels' },
+        { id: 'social', name: 'Social Authority', description: 'Share of Voice e sentimento da marca' },
+        { id: 'editorial', name: 'Operação Editorial', description: 'Consistência e qualidade de publicação' },
+        { id: 'lifecycle', name: 'Content Lifecycle', description: 'Atomização e reuso de ativos' }
       ]},
-      'CANAIS': { color: '#10B981', subdimensions: [
-        { id: 'mix', name: 'Mix de Tráfego', description: 'Diversificação' },
-        { id: 'criativos', name: 'Criativos', description: 'Testes e variações' },
-        { id: 'midia', name: 'Mídia Paga', description: 'Investimento e SOV' },
-        { id: 'crm', name: 'CRM', description: 'Entregabilidade' }
+      'CANAIS': { color: '#FFFFFF', subdimensions: [
+        { id: 'mix', name: 'Mix de Tráfego', description: 'Diversificação Direct vs Paid vs Social' },
+        { id: 'criativos', name: 'Estratégia de Criativos', description: 'Volume de testes e variações' },
+        { id: 'marketplace', name: 'Marketplace/Retail', description: 'Presença em Amazon, ML, Magalu' },
+        { id: 'midia', name: 'Mídia Paga', description: 'Investimento e share of voice' },
+        { id: 'crm', name: 'CRM/Outbound', description: 'Volume, entregabilidade e conversão' },
+        { id: 'coord', name: 'Coordenação de Canais', description: 'Alinhamento e consistência' },
+        { id: 'atrib', name: 'Jornada de Atribuição', description: 'Atribuição entre canais' },
+        { id: 'automacao', name: 'Automação', description: 'Programática e regras de bidding' }
       ]},
-      'CONVERSÃO': { color: '#F59E0B', subdimensions: [
-        { id: 'ux', name: 'UX/CRO', description: 'Fricção e CTAs' },
-        { id: 'checkout', name: 'Checkout', description: 'Fluxo de pagamento' },
-        { id: 'eficiencia', name: 'Eficiência', description: 'CAC e LTV' },
-        { id: 'mobile', name: 'Mobile', description: 'Experiência mobile' }
+      'CONVERSÃO': { color: '#A0A0A0', subdimensions: [
+        { id: 'ux', name: 'UX/UI - CRO', description: 'Fricção no funil e clareza de CTA' },
+        { id: 'checkout', name: 'Jornada de Checkout', description: 'Fluxo de pagamento e barreiras' },
+        { id: 'nurture', name: 'Nurture & Lifecycle', description: 'Réguas de comunicação e reativação' },
+        { id: 'personalizacao', name: 'Personalização', description: 'Segmentação e conteúdo dinâmico' },
+        { id: 'eficiencia', name: 'Eficiência Econômica', description: 'CAC, LTV, payback' },
+        { id: 'mobile', name: 'Mobile-First', description: 'Experiência dedicada mobile' },
+        { id: 'lead', name: 'Lead Scoring', description: 'Qualidade MQL→SQL' },
+        { id: 'proof', name: 'Social Proof', description: 'Reviews e depoimentos' }
       ]},
-      'CONTROLE': { color: '#8B5CF6', subdimensions: [
-        { id: 'martech', name: 'MarTech', description: 'Stack de ferramentas' },
-        { id: 'tracking', name: 'Tracking', description: 'Pixels e GTM' },
-        { id: 'data', name: 'Data Hygiene', description: 'Qualidade de dados' },
-        { id: 'kpis', name: 'KPIs', description: 'Métricas acionáveis' }
+      'CONTROLE': { color: '#666666', subdimensions: [
+        { id: 'martech', name: 'Stack MarTech', description: 'Ferramentas de automação e tracking' },
+        { id: 'tracking', name: 'Tracking Health', description: 'Pixels e GTM implementados' },
+        { id: 'tagging', name: 'Tagging & Instrumentação', description: 'Plano de mensuração e eventos' },
+        { id: 'data', name: 'Data Hygiene', description: 'Organização CRM e unificação' },
+        { id: 'atribuicao', name: 'Atribuição & Mensuração', description: 'Modelo e decisões por dados' },
+        { id: 'kpis', name: 'KPIs Acionáveis', description: 'KPIs ligados a ROI/vendas' }
       ]}
     };
-    const scoreLabels = {1:'Inexistente',2:'Inicial',3:'Desenvolvendo',4:'Avançado',5:'Best-in-Class'};
-    const scoreColors = {1:'#EF4444',2:'#F97316',3:'#F59E0B',4:'#22C55E',5:'#10B981'};
+
+    const scoreLabels = {1:'Inexistente',2:'Inicial',3:'Em Desenvolvimento',4:'Avançado',5:'Best-in-Class'};
+    const scoreColors = {1:'#EF4444',2:'#F97316',3:'#E6FF00',4:'#22C55E',5:'#10B981'};
 
     function App() {
       const [step, setStep] = useState('intro');
@@ -55,140 +73,220 @@
       const [subIndex, setSubIndex] = useState(0);
       const [scores, setScores] = useState({});
       const [company, setCompany] = useState('');
+      const [assessmentType, setAssessmentType] = useState('light');
+      
       const dims = Object.keys(dimensionsData);
       const totalSubs = dims.reduce((a,d)=>a+dimensionsData[d].subdimensions.length,0);
       const completed = Object.keys(scores).length;
       const progress = (completed/totalSubs)*100;
+      
       const getDimScore = (d) => {
         const vals = dimensionsData[d].subdimensions.map(s=>scores[s.id]).filter(v=>v);
         return vals.length ? (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1) : 0;
       };
+      
       const getOverall = () => {
         const vals = Object.values(scores);
         return vals.length ? (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1) : 0;
       };
+      
       const getMaturity = (s) => {
-        if(s<2) return {level:'Emergente',color:'#EF4444'};
-        if(s<3) return {level:'Básico',color:'#F97316'};
-        if(s<4) return {level:'Intermediário',color:'#F59E0B'};
-        return {level:'Avançado',color:'#22C55E'};
+        if(s<2) return {level:'EMERGENTE',color:'#EF4444'};
+        if(s<3) return {level:'BÁSICO',color:'#F97316'};
+        if(s<4) return {level:'INTERMEDIÁRIO',color:'#E6FF00'};
+        if(s<4.5) return {level:'AVANÇADO',color:'#22C55E'};
+        return {level:'BEST-IN-CLASS',color:'#10B981'};
       };
 
+      // INTRO
       if (step === 'intro') {
         return (
           <div className="min-h-screen flex items-center justify-center p-8">
             <div className="max-w-2xl w-full">
               <div className="text-center mb-12">
-                <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-2 mb-6">
-                  <span className="text-emerald-400 text-sm font-medium">⚡ Powered by Ivoire</span>
-                </div>
-                <h1 className="text-5xl font-bold text-white mb-4">Growth<span className="text-emerald-400">Scan</span></h1>
-                <p className="text-slate-400 text-lg">Diagnóstico de maturidade digital</p>
+                <h1 className="text-5xl font-bold mb-2">
+                  <span className="ivoire-logo ivoire-yellow">ivoire</span>
+                </h1>
+                <h2 className="text-4xl font-bold text-white mb-4">
+                  GROWTH<span className="ivoire-yellow">SCAN</span>
+                </h2>
+                <p className="text-gray-400 text-lg uppercase tracking-wider">Diagnóstico de Maturidade Digital</p>
               </div>
-              <div className="glass border border-slate-700 rounded-2xl p-8 mb-8">
-                <label className="block text-slate-300 text-sm font-medium mb-2">Nome da Empresa</label>
+
+              <div className="bg-neutral-800/50 border border-neutral-700 rounded-2xl p-8 mb-8">
+                <label className="block text-gray-400 text-sm font-medium mb-2 uppercase tracking-wider">Nome da Empresa</label>
                 <input type="text" value={company} onChange={(e)=>setCompany(e.target.value)} placeholder="Ex: Senna Brands"
-                  className="w-full bg-slate-900/50 border border-slate-600 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"/>
+                  className="w-full bg-neutral-900 border border-neutral-600 rounded-xl px-4 py-3 text-white placeholder-neutral-500 focus:outline-none focus:border-[#E6FF00]"/>
               </div>
+
+              <div className="grid grid-cols-2 gap-4 mb-8">
+                <button onClick={()=>setAssessmentType('light')}
+                  className={`p-6 rounded-xl border-2 transition-all ${assessmentType==='light'?'border-[#E6FF00] bg-[#E6FF00]/10':'border-neutral-700 hover:border-neutral-500'}`}>
+                  <div className={`text-lg font-bold mb-1 uppercase ${assessmentType==='light'?'ivoire-yellow':'text-white'}`}>Light</div>
+                  <div className="text-gray-400 text-sm">~10 minutos</div>
+                </button>
+                <button onClick={()=>setAssessmentType('full')}
+                  className={`p-6 rounded-xl border-2 transition-all ${assessmentType==='full'?'border-[#E6FF00] bg-[#E6FF00]/10':'border-neutral-700 hover:border-neutral-500'}`}>
+                  <div className={`text-lg font-bold mb-1 uppercase ${assessmentType==='full'?'ivoire-yellow':'text-white'}`}>Full</div>
+                  <div className="text-gray-400 text-sm">~30 minutos</div>
+                </button>
+              </div>
+
               <div className="grid grid-cols-4 gap-3 mb-8">
                 {dims.map(d=>(
-                  <div key={d} className="bg-slate-800/30 border border-slate-700 rounded-xl p-4 text-center">
-                    <div className="text-2xl mb-2">{d==='CONTEÚDO'?'📄':d==='CANAIS'?'📡':d==='CONVERSÃO'?'🛒':'⚙️'}</div>
-                    <div className="text-white text-xs font-medium">{d}</div>
+                  <div key={d} className="bg-neutral-800/30 border border-neutral-700 rounded-xl p-4 text-center">
+                    <div className="w-10 h-10 rounded-lg flex items-center justify-center mx-auto mb-2 text-xl" style={{backgroundColor:`${dimensionsData[d].color}20`,color:dimensionsData[d].color}}>
+                      {d==='CONTEÚDO'?'📄':d==='CANAIS'?'📡':d==='CONVERSÃO'?'🎯':'⚙️'}
+                    </div>
+                    <div className="text-white text-xs font-bold uppercase">{d}</div>
+                    <div className="text-gray-500 text-xs">{dimensionsData[d].subdimensions.length} itens</div>
                   </div>
                 ))}
               </div>
+
               <button onClick={()=>setStep('assessment')} disabled={!company.trim()}
-                className="w-full bg-emerald-500 hover:bg-emerald-600 disabled:bg-slate-700 disabled:text-slate-500 text-white font-semibold py-4 rounded-xl">
+                className="w-full bg-[#E6FF00] hover:bg-[#d4eb00] disabled:bg-neutral-700 disabled:text-neutral-500 text-black font-bold py-4 rounded-xl transition-all uppercase tracking-wider">
                 Iniciar Diagnóstico →
               </button>
+              
+              <div className="text-center mt-8 text-gray-500 text-sm">
+                A MARKETING <span className="ivoire-yellow">GROWTH</span> COMPANY
+              </div>
             </div>
           </div>
         );
       }
 
+      // ASSESSMENT
       if (step === 'assessment') {
         const dim = dims[dimIndex];
         const sub = dimensionsData[dim].subdimensions[subIndex];
         const currentScore = scores[sub.id];
+        
         const goNext = () => {
           if(subIndex<dimensionsData[dim].subdimensions.length-1) setSubIndex(subIndex+1);
           else if(dimIndex<dims.length-1){setDimIndex(dimIndex+1);setSubIndex(0);}
           else setStep('results');
         };
+        
         const goPrev = () => {
           if(subIndex>0) setSubIndex(subIndex-1);
           else if(dimIndex>0){setDimIndex(dimIndex-1);setSubIndex(dimensionsData[dims[dimIndex-1]].subdimensions.length-1);}
         };
+
         return (
           <div className="min-h-screen p-8">
             <div className="max-w-4xl mx-auto">
               <div className="flex items-center justify-between mb-6">
-                <div><div className="text-slate-400 text-sm">{company}</div><div className="text-white text-xl font-bold">{dim}</div></div>
-                <div className="text-white font-bold">{completed}/{totalSubs}</div>
+                <div>
+                  <div className="text-gray-400 text-sm uppercase tracking-wider">{company}</div>
+                  <div className="text-white text-xl font-bold uppercase">{dim}</div>
+                </div>
+                <div className="text-right">
+                  <div className="ivoire-yellow text-2xl font-bold">{completed}/{totalSubs}</div>
+                </div>
               </div>
-              <div className="h-2 bg-slate-800 rounded-full mb-8"><div className="h-full bg-emerald-500 rounded-full" style={{width:`${progress}%`}}/></div>
-              <div className="flex gap-2 mb-8">
+
+              <div className="h-2 bg-neutral-800 rounded-full mb-8 overflow-hidden">
+                <div className="h-full bg-[#E6FF00] transition-all" style={{width:`${progress}%`}}/>
+              </div>
+
+              <div className="flex gap-2 mb-8 flex-wrap">
                 {dims.map((d,i)=>(
                   <button key={d} onClick={()=>{setDimIndex(i);setSubIndex(0);}}
-                    className={`px-4 py-2 rounded-lg text-sm ${i===dimIndex?'bg-slate-700 text-white':'bg-slate-800/50 text-slate-400'}`}>{d}</button>
+                    className={`px-4 py-2 rounded-lg text-sm font-bold uppercase transition-all ${i===dimIndex?'bg-[#E6FF00] text-black':'bg-neutral-800 text-gray-400 hover:text-white'}`}>
+                    {d}
+                  </button>
                 ))}
               </div>
-              <div className="glass border border-slate-700 rounded-2xl p-8 mb-8">
-                <div className="text-emerald-400 text-sm mb-2">Questão {subIndex+1}/{dimensionsData[dim].subdimensions.length}</div>
+
+              <div className="bg-neutral-800/50 border border-neutral-700 rounded-2xl p-8 mb-8">
+                <div className="ivoire-yellow text-sm font-bold mb-2 uppercase tracking-wider">
+                  Questão {subIndex+1} de {dimensionsData[dim].subdimensions.length}
+                </div>
                 <h2 className="text-2xl font-bold text-white mb-2">{sub.name}</h2>
-                <p className="text-slate-400 mb-6">{sub.description}</p>
+                <p className="text-gray-400 mb-8">{sub.description}</p>
+
                 <div className="grid grid-cols-5 gap-3">
                   {[1,2,3,4,5].map(s=>(
                     <button key={s} onClick={()=>setScores(prev=>({...prev,[sub.id]:s}))}
-                      className={`p-4 rounded-xl border-2 ${currentScore===s?'border-emerald-500 bg-emerald-500/10':'border-slate-700'}`}>
-                      <div className="text-2xl font-bold" style={{color:currentScore===s?scoreColors[s]:'#fff'}}>{s}</div>
-                      <div className="text-slate-400 text-xs">{scoreLabels[s]}</div>
+                      className={`p-4 rounded-xl border-2 transition-all ${currentScore===s?'border-[#E6FF00] bg-[#E6FF00]/10':'border-neutral-700 hover:border-neutral-500'}`}>
+                      <div className="text-3xl font-bold mb-1" style={{color:currentScore===s?'#E6FF00':'#fff'}}>{s}</div>
+                      <div className="text-gray-400 text-xs uppercase">{scoreLabels[s]}</div>
                     </button>
                   ))}
                 </div>
               </div>
+
               <div className="flex justify-between">
-                <button onClick={goPrev} className="px-6 py-3 bg-slate-800 text-slate-300 rounded-xl">← Anterior</button>
-                <button onClick={()=>setStep('results')} className="px-6 py-3 text-slate-400">Ver Resultados</button>
-                <button onClick={goNext} className="px-6 py-3 bg-emerald-500 text-white rounded-xl">Próximo →</button>
+                <button onClick={goPrev} disabled={dimIndex===0&&subIndex===0}
+                  className="px-6 py-3 bg-neutral-800 text-gray-300 rounded-xl font-bold uppercase disabled:opacity-50">
+                  ← Anterior
+                </button>
+                <button onClick={()=>setStep('results')} className="px-6 py-3 text-gray-400 uppercase">
+                  Ver Resultados
+                </button>
+                <button onClick={goNext} className="px-6 py-3 bg-[#E6FF00] text-black rounded-xl font-bold uppercase">
+                  {dimIndex===dims.length-1&&subIndex===dimensionsData[dim].subdimensions.length-1?'Finalizar':'Próximo'} →
+                </button>
               </div>
             </div>
           </div>
         );
       }
 
+      // RESULTS
       const overall = parseFloat(getOverall());
       const mat = getMaturity(overall);
+      
       return (
         <div className="min-h-screen p-8">
           <div className="max-w-4xl mx-auto">
-            <div className="flex justify-between mb-8">
-              <div><div className="text-slate-400 text-sm">GrowthScan</div><h1 className="text-3xl font-bold text-white">{company}</h1></div>
-              <button onClick={()=>setStep('assessment')} className="px-4 py-2 bg-slate-800 text-slate-300 rounded-lg">Editar</button>
+            <div className="flex justify-between items-center mb-8">
+              <div>
+                <div className="ivoire-logo ivoire-yellow text-2xl mb-1">ivoire</div>
+                <h1 className="text-3xl font-bold text-white uppercase">{company}</h1>
+              </div>
+              <button onClick={()=>setStep('assessment')} className="px-4 py-2 bg-neutral-800 text-gray-300 rounded-lg font-bold uppercase text-sm">
+                Editar
+              </button>
             </div>
-            <div className="glass border border-slate-700 rounded-2xl p-8 mb-8 text-center">
-              <div className="text-slate-400 mb-2">Score Geral</div>
-              <div className="text-6xl font-bold text-white mb-2">{overall||'-'}</div>
-              <div className="inline-block px-4 py-2 rounded-full text-sm font-medium" style={{backgroundColor:`${mat.color}20`,color:mat.color}}>{mat.level}</div>
+
+            <div className="bg-neutral-800/50 border border-neutral-700 rounded-2xl p-8 mb-8 text-center">
+              <div className="text-gray-400 uppercase tracking-wider mb-2">Score Geral</div>
+              <div className="text-7xl font-bold ivoire-yellow mb-4">{overall||'-'}</div>
+              <div className="inline-block px-6 py-2 rounded-full font-bold uppercase tracking-wider" 
+                style={{backgroundColor:`${mat.color}20`,color:mat.color}}>
+                {mat.level}
+              </div>
             </div>
-            <div className="glass border border-slate-700 rounded-2xl p-6 mb-8">
-              <h3 className="text-white font-semibold mb-4">Por Dimensão</h3>
+
+            <div className="bg-neutral-800/50 border border-neutral-700 rounded-2xl p-8 mb-8">
+              <h3 className="text-white font-bold uppercase tracking-wider mb-6">Pontuação por Dimensão</h3>
               {dims.map(d=>{
                 const sc = parseFloat(getDimScore(d))||0;
                 return (
-                  <div key={d} className="mb-4">
-                    <div className="flex justify-between mb-1"><span className="text-slate-300">{d}</span><span className="text-white font-bold">{sc}/5</span></div>
-                    <div className="h-3 bg-slate-800 rounded-full"><div className="h-full rounded-full" style={{width:`${sc*20}%`,backgroundColor:dimensionsData[d].color}}/></div>
+                  <div key={d} className="mb-6 last:mb-0">
+                    <div className="flex justify-between mb-2">
+                      <span className="text-gray-300 uppercase font-bold text-sm">{d}</span>
+                      <span className="ivoire-yellow font-bold">{sc}/5</span>
+                    </div>
+                    <div className="h-3 bg-neutral-900 rounded-full overflow-hidden">
+                      <div className="h-full rounded-full transition-all" style={{width:`${sc*20}%`,backgroundColor:dimensionsData[d].color}}/>
+                    </div>
                   </div>
                 );
               })}
             </div>
-            <div className="text-center text-slate-500 text-sm">Ivoire GrowthScan © 2026</div>
+
+            <div className="text-center text-gray-500 text-sm uppercase tracking-wider">
+              <span className="ivoire-logo ivoire-yellow">ivoire</span> GrowthScan © 2026 | {completed}/{totalSubs} itens avaliados
+            </div>
           </div>
         </div>
       );
     }
+
     ReactDOM.createRoot(document.getElementById('root')).render(<App />);
   </script>
 </body>
